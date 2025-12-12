@@ -9,17 +9,20 @@
 <p><strong>Category:</strong> {{ $post->categories->name }}</p>
 @foreach ($post->images as $img)
     {{-- domain/storage/posts/image.jpg --}}
-    <img src="{{ Storage::url($img->image) }}" alt="{{ $img->image_alt ?? '' }}">
+    <img src="{{ Storage::url($img->image) }}" alt="{{ $img->image_alt ?? '' }}" width="200" height="100">
 
         {{-- domain/storage/posts/image.jpg  (must have 'storage/') --}}
-    {{-- <img src="{{ asset('storage/' . $img->image) }}" alt="{{ $img->image_alt ?? '' }}"> --}}
+    {{-- <img src="{{ asset('storage/' . $img->image) }}" alt="{{ $img->image_alt ?? '' }}" width="300" height="200"> --}}
 @endforeach
 
 
 
 
 <a href="{{ route('posts.index') }}">Back</a>
-<a href="{{ route('posts.edit', $post->id) }}">Edit</a>
+
+@can('update', $post)
+    <a href="{{ route('posts.edit', $post->id) }}">Edit</a>
+@endcan
 
 {{-- comments and replies--}}
  {{-- @include('posts.partials.comments-V1', ['post' => $post]) --}}

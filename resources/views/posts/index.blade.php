@@ -25,18 +25,36 @@
                 <td>{{$post ? $post->categories->name: 'there is no category' }}</td>
                 <td>{{ $post->content }}</td>
                 <td>
-                    <img src="{{ asset('images/posts/' . $post->image) }}" alt="{{ $post->image_alt ?? '' }}">
+                   @foreach ($post->images as $img)
+                    {{-- domain/storage/posts/image.jpg --}}
+                    <img src="{{ Storage::url($img->image) }}" alt="{{ $img->image_alt ?? '' }}" width="200" height="100">
+
+                        {{-- domain/storage/posts/image.jpg  (must have 'storage/') --}}
+                    {{-- <img src="{{ asset('storage/' . $img->image) }}" alt="{{ $img->image_alt ?? '' }}"> --}}
+                     @endforeach
                 </td>
-                <td>{{ $post->image_alt }}</td>
+                 <td>
+                     @foreach ($post->images as $img)
+                    {{-- domain/storage/posts/image.jpg --}}
+                   {{ $img->image_alt ?? '' }}
+
+                        {{-- domain/storage/posts/image.jpg  (must have 'storage/') --}}
+                    {{-- <img src="{{ asset('storage/' . $img->image) }}" alt="{{ $img->image_alt ?? '' }}"> --}}
+                     @endforeach
+                </td>
 
                 <td>
-                    <a href="{{ route('posts.show', $post->id) }}">Show</a> |
-                    <a href="{{ route('posts.edit', $post->id) }}">Edit</a> |
-                    <form action="{{ route('posts.destroy', $post->id) }}" method="POST" style="display:inline;">
-                        @csrf
-                        @method('DELETE')
-                        <button type="submit" onclick="return confirm('Delete?')">Delete</button>
-                    </form>
+                    <a href="{{ route('posts.show', $post->id) }}">Show</a> 
+                    @can('update', $post)
+                     <a href="{{ route('posts.edit', $post->id) }}">Edit</a> 
+                    @endcan
+                    @can('delete', $post)
+                        <form action="{{ route('posts.destroy', $post->id) }}" method="POST" style="display:inline;">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" onclick="return confirm('Delete?')">Delete</button>
+                        </form>
+                    @endcan
                 </td>
             </tr>
         @empty

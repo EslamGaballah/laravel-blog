@@ -9,7 +9,9 @@ class Post extends Model
     protected $fillable = [
         'title',
         'content',
-        'category_id'
+        'category_id',
+        'user_id'
+
     ];
 
     public function images() 
@@ -23,9 +25,14 @@ class Post extends Model
     }
 
     public function comments()
-{
+    {
     return $this->hasMany(Comment::class)->whereNull('parent_id');
-}
+    }
+
+public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 
 
 }
